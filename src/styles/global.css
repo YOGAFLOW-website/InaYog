@@ -1,0 +1,436 @@
+/* Reset & editorial base */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--ground);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--ground);
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 26px;
+  font-weight: 500;
+  overflow-x: clip;
+}
+
+img,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+figure {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+/* Type scale — Fraunces 500 for headlines, Manrope for everything else */
+.t-display-xl {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2.6rem, 5.8vw, 4.5rem);
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+  font-variation-settings: 'opsz' 96, 'SOFT' 30;
+}
+
+.t-display-l {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.12;
+  letter-spacing: -0.018em;
+  font-variation-settings: 'opsz' 72, 'SOFT' 25;
+}
+
+.t-title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.45rem, 2.4vw, 2rem);
+  line-height: 1.24;
+  letter-spacing: -0.012em;
+  font-variation-settings: 'opsz' 48, 'SOFT' 20;
+}
+
+.t-lead {
+  font-size: clamp(1.0625rem, 1.5vw, 1.25rem);
+  line-height: 1.6;
+  font-weight: 500;
+}
+
+.t-body {
+  font-size: 1rem;
+  line-height: 1.625;
+  font-weight: 500;
+}
+
+.t-label {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  font-weight: 700;
+}
+
+.t-small {
+  font-size: 0.875rem;
+  line-height: 1.55;
+  font-weight: 500;
+}
+
+.t-hindi {
+  font-family: var(--font-hindi);
+  font-size: 1.125rem;
+  line-height: 1.65;
+  font-weight: 400;
+}
+
+/* Layout helpers */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
+}
+
+.band {
+  position: relative;
+  padding-top: var(--space-6);
+  padding-bottom: var(--space-6);
+  overflow: hidden;
+  scroll-margin-top: 76px;
+}
+
+@media (min-width: 960px) {
+  .band {
+    min-height: calc(100svh - 76px);
+    display: flex;
+    align-items: center;
+    padding-top: clamp(32px, 4.5vh, 64px);
+    padding-bottom: clamp(32px, 4.5vh, 64px);
+  }
+}
+
+.band--soft {
+  background-color: var(--soft-white);
+  color: var(--night);
+}
+
+.band--cream {
+  background-color: var(--cream);
+  color: var(--night);
+}
+
+.band--night {
+  background-color: var(--night);
+  color: var(--soft-white);
+}
+
+.band--deep-teal {
+  background-color: var(--deep-teal);
+  color: var(--cream);
+}
+
+.band--mint-pale {
+  background-color: var(--mint-pale);
+  color: var(--night);
+}
+
+/* Buttons — Pill shape, ZERO drop shadows. Night text on tangerine ALWAYS. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: var(--radius-pill);
+  padding: 14px 26px;
+  font-family: var(--font-body);
+  font-size: 0.96875rem;
+  font-weight: 700;
+  line-height: 1;
+  border: 1px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.25s var(--ease-breath), background-color 0.25s var(--ease-breath),
+    border-color 0.25s var(--ease-breath), opacity 0.25s var(--ease-breath);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--night);
+  outline-offset: 3px;
+}
+
+.band--night .btn:focus-visible,
+.band--deep-teal .btn:focus-visible {
+  outline-color: var(--cream);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn--primary {
+  background-color: var(--tangerine);
+  color: var(--night);
+}
+
+.btn--primary:hover {
+  background-color: #f36c36;
+}
+
+.btn--secondary {
+  background-color: transparent;
+  color: var(--night);
+  border-color: var(--hairline-strong);
+}
+
+.btn--secondary:hover {
+  background-color: rgba(12, 54, 56, 0.05);
+  border-color: var(--night);
+}
+
+.btn--secondary-dark {
+  background-color: transparent;
+  color: var(--soft-white);
+  border-color: rgba(255, 253, 242, 0.34);
+}
+
+.btn--secondary-dark:hover {
+  background-color: rgba(255, 253, 242, 0.08);
+  border-color: var(--soft-white);
+}
+
+.btn--ghost {
+  background-color: transparent;
+  color: var(--night);
+  padding: 10px 14px;
+}
+
+.btn--ghost:hover {
+  color: var(--tangerine-deep);
+}
+
+.btn--sm {
+  padding: 10px 18px;
+  font-size: 0.875rem;
+}
+
+.btn--lg {
+  padding: 17px 32px;
+  font-size: 1rem;
+}
+
+/* Posture feedback chips — strictly reserved for posture status */
+.posture-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.posture-chip--adjust {
+  background-color: var(--adjust);
+  color: var(--night);
+}
+
+.posture-chip--aligned {
+  background-color: var(--aligned);
+  color: #ffffff;
+}
+
+/* Subtle sample label (editorial, flat, restrained) */
+.sample-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--hairline-strong);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--deep-teal);
+  background-color: transparent;
+}
+
+.sample-tag--dark {
+  color: var(--cream);
+  border-color: rgba(255, 241, 214, 0.3);
+}
+
+/* Quiet editorial placeholder frame */
+.media-slot {
+  position: relative;
+  border-radius: var(--radius-m);
+  overflow: hidden;
+  border: 1px solid var(--hairline);
+  background-color: var(--mint-pale);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 20px;
+}
+
+.media-slot--cream {
+  background-color: #f6e7c6;
+  border-color: rgba(12, 54, 56, 0.12);
+}
+
+.media-slot--night {
+  background-color: var(--night-raised);
+  border-color: var(--hairline-dark);
+  color: var(--soft-white);
+}
+
+.media-slot__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--hairline);
+}
+
+.media-slot--night .media-slot__meta {
+  border-top-color: var(--hairline-dark);
+}
+
+.media-slot__label {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--night);
+}
+
+.media-slot--night .media-slot__label {
+  color: var(--soft-white);
+}
+
+.media-slot__hint {
+  font-size: 0.8rem;
+  color: var(--deep-teal);
+}
+
+.media-slot--night .media-slot__hint {
+  color: #a9d6ce;
+}
+
+/* Breath-paced entrance */
+@keyframes breathIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.reveal {
+  animation: breathIn var(--dur-enter) var(--ease-breath) both;
+}
+
+.reveal-d1 {
+  animation-delay: 0.12s;
+}
+
+.reveal-d2 {
+  animation-delay: 0.24s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal-d1,
+  .reveal-d2 {
+    animation: none;
+  }
+}
+
+/* Form elements */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field label {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--night);
+}
+
+.input {
+  width: 100%;
+  border-radius: var(--radius-s);
+  border: 1px solid var(--hairline-strong);
+  background-color: var(--soft-white);
+  padding: 13px 16px;
+  font-size: 0.96875rem;
+  font-weight: 500;
+  color: var(--night);
+  transition: border-color 0.2s var(--ease-breath), background-color 0.2s var(--ease-breath);
+}
+
+.input::placeholder {
+  color: rgba(12, 54, 56, 0.45);
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--deep-teal);
+  background-color: #ffffff;
+}
+
+/* Visually hidden helper */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

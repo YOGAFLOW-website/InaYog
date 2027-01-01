@@ -1,0 +1,232 @@
+.practice-shell {
+  min-height: 100vh;
+  background-color: var(--night);
+  color: var(--soft-white);
+  display: flex;
+  flex-direction: column;
+}
+
+.practice-header {
+  border-bottom: 1px solid var(--hairline-dark);
+}
+
+.practice-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: 68px;
+}
+
+.practice-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--cream);
+}
+
+.practice-back:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.practice-privacy-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--mint);
+}
+
+.practice-main {
+  flex: 1;
+  padding-top: 40px;
+  padding-bottom: 64px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Camera access gate */
+.camera-gate {
+  max-width: 620px;
+  margin: 0 auto;
+  width: 100%;
+  background-color: var(--night-raised);
+  border: 1px solid var(--hairline-dark);
+  border-radius: var(--radius-m);
+  padding: 36px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+@media (min-width: 640px) {
+  .camera-gate {
+    padding: 44px;
+  }
+}
+
+.camera-gate__icon {
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius-s);
+  background-color: rgba(174, 238, 211, 0.14);
+  border: 1px solid rgba(174, 238, 211, 0.35);
+  color: var(--mint);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.camera-gate__head {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.camera-gate__kicker {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--mint);
+}
+
+.camera-gate__title {
+  color: var(--cream);
+  font-size: clamp(1.75rem, 3.2vw, 2.35rem);
+}
+
+.camera-gate__promise {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--soft-white);
+}
+
+.camera-checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px 0;
+  border-top: 1px solid var(--hairline-dark);
+  border-bottom: 1px solid var(--hairline-dark);
+}
+
+.camera-checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.94rem;
+  line-height: 1.5;
+  color: rgba(255, 253, 242, 0.86);
+}
+
+.camera-checklist svg {
+  color: var(--mint);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.camera-gate__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.camera-gate__note {
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: #a9d6ce;
+}
+
+/* Split-screen session view */
+.session-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.session-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.session-top__kicker {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--mint);
+  margin-bottom: 4px;
+}
+
+.session-top__title {
+  color: var(--cream);
+}
+
+.session-top__sanskrit {
+  font-family: var(--font-hindi);
+  font-weight: 500;
+  font-size: 1.25rem;
+  color: rgba(255, 241, 214, 0.72);
+  margin-left: 8px;
+}
+
+.session-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px 22px;
+  border-radius: var(--radius-m);
+  background-color: var(--night-raised);
+  border: 1px solid var(--hairline-dark);
+}
+
+@media (min-width: 720px) {
+  .session-controls {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.session-cue {
+  font-size: 0.96rem;
+  color: var(--soft-white);
+}
+
+.session-cue strong {
+  color: var(--cream);
+}
+
+.session-buttons {
+  display: flex;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+/* Post-session report */
+.session-report {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.session-report__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.session-report__title {
+  color: var(--cream);
+  margin-top: 6px;
+}

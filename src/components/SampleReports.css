@@ -1,0 +1,206 @@
+.reports-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+@media (min-width: 900px) {
+  .reports-grid {
+    grid-template-columns: 1.08fr 0.92fr;
+  }
+}
+
+.report-card {
+  border-radius: var(--radius-m);
+  border: 1px solid var(--hairline-strong);
+  background-color: var(--soft-white);
+  padding: clamp(20px, 2.8vh, 26px);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(12px, 2vh, 18px);
+}
+
+.report-card--cream {
+  background-color: var(--cream);
+}
+
+.report-card__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.report-card__kicker {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--deep-teal);
+  margin-bottom: 4px;
+}
+
+.report-card__title {
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  line-height: 1.25;
+  font-weight: 500;
+  color: var(--night);
+  letter-spacing: -0.01em;
+}
+
+.report-card__desc {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--deep-teal);
+}
+
+.report-list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--hairline);
+}
+
+.report-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.report-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.report-row__main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.report-row__name {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--night);
+}
+
+.report-row__note {
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: var(--deep-teal);
+}
+
+.report-row__right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.report-row__pct {
+  font-size: 0.875rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--night);
+}
+
+/* Progress bars */
+.progress-chart {
+  padding-top: 8px;
+}
+
+.progress-bars {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 8px;
+  align-items: end;
+}
+
+.progress-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.progress-col__val {
+  font-size: 0.72rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--deep-teal);
+}
+
+.progress-col__track {
+  width: 100%;
+  max-width: 34px;
+  height: clamp(110px, 18vh, 148px);
+  border-radius: 10px;
+  background-color: rgba(12, 54, 56, 0.08);
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+
+.progress-col__fill {
+  width: 100%;
+  border-radius: 10px;
+  background-color: var(--teal);
+  transition: height 0.8s var(--ease-breath);
+}
+
+.progress-col__fill.is-final {
+  background-color: var(--night);
+}
+
+.progress-col__label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--night);
+}
+
+.progress-col__hold {
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--deep-teal);
+  font-variant-numeric: tabular-nums;
+}
+
+.report-summary {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid var(--hairline);
+  display: flex;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+
+.report-summary__num {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1.15;
+  color: var(--night);
+  font-variant-numeric: tabular-nums;
+}
+
+.report-summary__label {
+  font-size: 0.8125rem;
+  color: var(--deep-teal);
+}
+
+@media (max-width: 520px) {
+  .report-card {
+    padding: 20px;
+  }
+  .report-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .progress-col__hold {
+    display: none;
+  }
+}

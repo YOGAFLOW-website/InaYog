@@ -1,0 +1,62 @@
+/* Yoga Flow & InaYog exact brand tokens */
+:root {
+  /* Palette */
+  --night: #0c3638;
+  --night-raised: #184a4b;
+  --deep-teal: #287a74;
+  --teal: #55a9a0;
+  --mint: #aeeed3;
+  --mint-pale: #e6f9f0;
+  --cream: #fff1d6;
+  --soft-white: #fffdf2;
+  --tangerine: #ff7a45;
+  --tangerine-deep: #b23c0e;
+
+  /* Posture feedback ONLY — always paired with word + icon */
+  --adjust: #ffc531;
+  --aligned: #1b7f3a;
+
+  /* Semantic roles (Light default) */
+  --ground: var(--soft-white);
+  --ink: var(--night);
+  --muted: var(--deep-teal);
+  --panel: var(--mint-pale);
+  --accent-text: var(--tangerine-deep);
+  --hairline: rgba(12, 54, 56, 0.13);
+  --hairline-strong: rgba(12, 54, 56, 0.24);
+  --hairline-dark: rgba(255, 253, 242, 0.15);
+
+  /* Typography */
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'Manrope', 'Helvetica Neue', Arial, sans-serif;
+  --font-hindi: 'Mukta', 'Nirmala UI', sans-serif;
+
+  /* Spacing scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 40px;
+  --space-6: 64px;
+  --space-7: 104px;
+
+  /* Corner radius */
+  --radius-s: 12px;
+  --radius-m: 24px;
+  --radius-pill: 999px;
+
+  /* Motion — breath pace, calm sine ease-in-out */
+  --ease-breath: cubic-bezier(0.37, 0, 0.63, 1);
+  --dur-enter: 0.7s;
+  --dur-transition: 1s;
+
+  /* Container */
+  --container-max: 1180px;
+  --gutter: 24px;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --gutter: 40px;
+  }
+}
